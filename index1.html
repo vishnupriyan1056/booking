@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Dare to Discover</title>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Open+Sans&display=swap" rel="stylesheet">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    @media (max-width: 1000px) {
+      .header {
+        padding: 10px 15px;
+      }
+
+      .logo {
+        font-size: 18px;
+      }
+
+      .nav-links {
+        position: fixed;
+        top: 0;
+        right: -100%; /* Hidden by default */
+        height: 100vh;
+        width: 70%; /* Adjust as needed */
+        max-width: 300px; /* Max width for larger mobile devices */
+        background: rgba(0, 0, 0, 0.95);
+        display: flex;
+        flex-direction: column;
+        padding-top: 60px; /* Space for the header */
+        transition: right 0.3s ease-in-out;
+        z-index: 10;
+        justify-content: flex-start;
+        align-items: center;
+        text-align: center;
+        overflow-y: auto;
+      }
+
+      .nav-links.active {
+        right: 0; /* Slide into view */
+      }
+
+      .nav-links a {
+        padding: 15px 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        margin-left: 0;
+      }
+
+      .nav-links a:last-child {
+        border-bottom: none;
+      }
+
+      .hamburger-menu {
+        display: flex;
+        flex-direction: column;
+        cursor: pointer;
+        position: absolute;
+        top: 15px;
+        right: 15px;
+        transform: translateY(-50%);
+        z-index: 12;
+      }
+
+      .hamburger-menu div {
+        width: 25px;
+        height: 3px;
+        background-color: white;
+        margin: 4px 0;
+        transition: all 0.3s ease;
+      }
+
+      .hamburger-menu.active div:nth-child(1) {
+        transform: rotate(-45deg) translate(-5px, 4px);
+      }
+
+      .hamburger-menu.active div:nth-child(2) {
+        opacity: 0;
+      }
+
+      .hamburger-menu.active div:nth-child(3) {
+        transform: rotate(45deg) translate(-5px, -4px);
+      }
+
+      .content {
+        padding: 80px 20px;
+      }
+      .header.shrink {
+      padding: 15px 40px;
+    }
+
+      .rafting-options,
+      .paragliding-options,
+      .camping-gallery,
+      .zipline-gallery {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .route-card,
+      .flight-card,
+      .camp-card,
+      .zip-card {
+        width: 90%;
+        max-width: 350px;
+      }
+
+      .footer-content {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+      }
+    }
+
+
+    body, html {
+      height: 100%;
+      font-family: 'Open Sans', sans-serif;
+      color: white;
+      scroll-behavior: smooth;
+    }
+
+    /* Video Background */
+    .video-container {
+      position: relative;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .video-container video {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: -1;
+    }
+
+    /* Header */
+    .header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 60px;
+      background: rgba(0, 0, 0, 0);
+      transition: all 0.3s ease;
+      z-index: 10;
+    }
+
+    .header.shrink {
+      padding: 10px 40px;
+      background: rgba(0, 0, 0, 0.85);
+    }
+
+    .logo {
+      font-family: 'Anton', sans-serif;
+      font-size: 40px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+
+    .nav-links a {
+      color: #ffcc00;
+      text-decoration: none;
+      margin-left: 20px;
+      font-weight: bold;
+      font-size: 16px;
+    }
+
+    .nav-links a:hover {
+      text-decoration: underline;
+    }
+
+    /* Content Section */
+    .content {
+      padding: 100px 60px;
+      background-color: #111;
+    }
+
+    .content h2 {
+      font-size: 32px;
+      margin-bottom: 20px;
+    }
+
+    .content p {
+      font-size: 18px;
+      line-height: 1.6;
+    }
+    /* River Rafting Section Styles */
+.rafting-section {
+  background: linear-gradient(to right, #0f2027, #203a43, #2c5364);
+  color: white;
+  padding: 80px 40px;
+  text-align: center;
+}
+
+.rafting-header h2 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 42px;
+  letter-spacing: 1px;
+  margin-bottom: 10px;
+}
+
+.rafting-header p {
+  font-size: 18px;
+  margin-bottom: 40px;
+  color: #ccc;
+}
+
+.rafting-options {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 30px;
+}
+
+.route-card {
+  background-color: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 10px;
+  padding: 30px;
+  width: 280px;
+  transition: transform 0.3s ease, background-color 0.3s ease;
+}
+
+.route-card:hover {
+  transform: translateY(-5px);
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.route-card h3 {
+  font-size: 24px;
+  margin-bottom: 10px;
+  color: #ffcc00;
+}
+
+.route-card p {
+  font-size: 16px;
+  margin: 6px 0;
+}
+/* Paragliding Section Styles */
+.paragliding-section {
+  background: linear-gradient(to right, #0f2027, #203a43, #2c5364);
+  color: white;
+  padding: 80px 40px;
+  text-align: center;
+}
+
+.paragliding-header h2 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 42px;
+  letter-spacing: 1px;
+  margin-bottom: 10px;
+}
+
+.paragliding-header p {
+  font-family: 'Open Sans', sans-serif;
+  font-size: 18px;
+  margin-bottom: 40px;
+  color: #ccc;
+}
+
+.paragliding-options {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 30px;
+}
+
+.flight-card {
+  background-color: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 10px;
+  padding: 30px;
+  width: 280px;
+  transition: transform 0.3s ease, background-color 0.3s ease;
+}
+
+.flight-card:hover {
+  transform: translateY(-5px);
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.flight-card h3 {
+  font-size: 24px;
+  margin-bottom: 10px;
+  color: #ffcc00;
+}
+
+.flight-card p {
+  font-family: 'Open Sans', sans-serif;
+  font-size: 16px;
+  margin: 6px 0;
+}
+/* Camping Section Styles */
+.camping-section {
+  background: linear-gradient(to right, #0f2027, #203a43, #2c5364);
+  color: white;
+  padding: 80px 40px;
+  text-align: center;
+}
+
+.camping-header h2 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 42px;
+  margin-bottom: 10px;
+}
+
+.camping-header p {
+  font-family: 'Open Sans', sans-serif;
+  font-size: 18px;
+  margin-bottom: 40px;
+  color: #ccc;
+}
+
+.camping-gallery {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 30px;
+}
+
+.camp-card {
+  background-color: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 10px;
+  width: 280px;
+  overflow: hidden;
+  transition: transform 0.3s ease, background-color 0.3s ease;
+}
+
+.camp-card:hover {
+  transform: translateY(-5px);
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.camp-card img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+}
+
+.camp-card h3 {
+  font-size: 20px;
+  margin: 15px 10px 5px;
+  color: #ffcc00;
+}
+
+.camp-card p {
+  font-family: 'Open Sans', sans-serif;
+  font-size: 15px;
+  margin: 0 10px 15px;
+  color: #ddd;
+}
+
+/* Zipline Section Styles */
+.zipline-section {
+  background: linear-gradient(to right, #0f2027, #203a43, #2c5364);
+  color: white;
+  padding: 80px 40px;
+  text-align: center;
+}
+
+.zipline-header h2 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 42px;
+  margin-bottom: 10px;
+}
+
+.zipline-header p {
+  font-family: 'Open Sans', sans-serif;
+  font-size: 18px;
+  margin-bottom: 40px;
+  color: #ccc;
+}
+
+.zipline-gallery {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 30px;
+}
+
+.zip-card {
+  background-color: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 10px;
+  width: 280px;
+  overflow: hidden;
+  transition: transform 0.3s ease, background-color 0.3s ease;
+}
+
+.zip-card:hover {
+  transform: translateY(-5px);
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.zip-card img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+}
+
+.zip-card h3 {
+  font-size: 20px;
+  margin: 15px 10px 5px;
+  color: #ffcc00;
+}
+
+.zip-card p {
+  font-family: 'Open Sans', sans-serif;
+  font-size: 15px;
+  margin: 0 10px 15px;
+  color: #ddd;
+}
+/* Footer Styles */
+.site-footer {
+  background-color: #111;
+  color: #ccc;
+  padding: 60px 40px 20px;
+  font-family: 'Open Sans', sans-serif;
+}
+
+.footer-content {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 40px;
+  margin-bottom: 30px;
+}
+
+.footer-brand h3 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 28px;
+  color: #ffcc00;
+  margin-bottom: 10px;
+}
+
+.footer-links h4,
+.footer-contact h4,
+.footer-social h4 {
+  font-size: 18px;
+  margin-bottom: 10px;
+  color: #fff;
+}
+
+.footer-links ul {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-links li {
+  margin-bottom: 6px;
+}
+
+.footer-links a {
+  color: #ffcc00;
+  text-decoration: none;
+}
+
+.footer-links a:hover {
+  text-decoration: underline;
+}
+
+.footer-contact p {
+  margin: 6px 0;
+}
+
+.footer-social a img {
+  width: 24px;
+  margin-right: 10px;
+  filter: brightness(0) invert(1);
+}
+
+.footer-bottom {
+  text-align: center;
+  border-top: 1px solid #333;
+  padding-top: 15px;
+  font-size: 14px;
+  color: #888;
+}
+
+  </style>
+</head>
+<body>
+
+  <!-- Video Section -->
+  <div class="video-container">
+    <video autoplay muted loop>
+      <source src="./background.mp4" type="video/mp4">
+      Your browser does not support the video tag.
+    </video>
+
+    <!-- Transparent Header -->
+    <div class="header" id="mainHeader">
+      <div class="logo">Dare to Discover</div>
+      <div class="nav-links">
+        <a href="#rafting-section">River Rafting</a>
+        <a href="#paragliding-section">Paragliding</a>
+        <a href="#camping-section">Camping</a>
+        <a href="#zipline-section">Zipline</a>
+      </div>
+      <div class="hamburger-menu">
+        <div></div>
+        <div></div>
+        <div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scrollable Content -->
+  <div class="content">
+    <h2>Welcome to Your Next Adventure</h2>
+    <p>Explore the thrill of nature with our curated experiences in rafting, paragliding, camping, and ziplining. Scroll down to discover more and book your journey.</p>
+  </div>
+  <!-- River Rafting Section -->
+<section class="rafting-section" id="rafting-section">
+  <div class="rafting-header">
+    <h2>🚣 River Rafting in Manali</h2>
+    <p>Ride the rapids of the Beas River with unforgettable adventure routes.</p>
+  </div>
+
+  <div class="rafting-options">
+    <div class="route-card">
+      <h3>Pirdi to Jhiri</h3>
+      <p><strong>Distance:</strong> ~14 km</p>
+      <p><strong>Difficulty:</strong> Moderate</p>
+      <p>Scenic views and thrilling Grade II–III rapids.</p>
+    </div>
+
+    <div class="route-card">
+      <h3>Babeli to Kullu</h3>
+      <p><strong>Distance:</strong> ~8 km</p>
+      <p><strong>Difficulty:</strong> Easy</p>
+      <p>Perfect for families and first-time rafters.</p>
+    </div>
+
+    <div class="route-card">
+      <h3>Raison to Bajaura</h3>
+      <p><strong>Distance:</strong> ~10 km</p>
+      <p><strong>Difficulty:</strong> Moderate</p>
+      <p>Balanced mix of calm waters and exciting rapids.</p>
+    </div>
+  </div>
+</section>
+<!-- Paragliding Section -->
+<section class="paragliding-section" id="paragliding-section">
+  <div class="paragliding-header">
+    <h2>🪂 Paragliding in Manali</h2>
+    <p>Soar above the Himalayas and feel the freedom of flight.</p>
+  </div>
+
+  <div class="paragliding-options">
+    <div class="flight-card">
+      <h3>Solang Valley</h3>
+      <p><strong>Duration:</strong> 10–15 minutes</p>
+      <p><strong>Type:</strong> Short flight</p>
+      <p>Perfect for beginners with stunning valley views.</p>
+    </div>
+
+    <div class="flight-card">
+      <h3>Dobhi (Kullu)</h3>
+      <p><strong>Duration:</strong> 20–30 minutes</p>
+      <p><strong>Type:</strong> Medium flight</p>
+      <p>Fly over rivers and pine forests with panoramic views.</p>
+    </div>
+
+    <div class="flight-card">
+      <h3>Bir Billing (Extended)</h3>
+      <p><strong>Duration:</strong> 30–60 minutes</p>
+      <p><strong>Type:</strong> Long flight</p>
+      <p>India’s top paragliding site for serious thrill-seekers.</p>
+    </div>
+  </div>
+</section>
+<!-- Camping Section -->
+<section class="camping-section" id="camping-section">
+  <div class="camping-header">
+    <h2>🏕️ Camping in Manali</h2>
+    <p>Sleep under the stars, wake up to the Himalayas. Explore serene riverside and forest camps.</p>
+  </div>
+
+  <div class="camping-gallery">
+    <div class="camp-card">
+      <img src="https://image2url.com/images/1762368173576-2a08ac41-b243-47f7-84e9-c1a8683b88bc.webp" alt="Footloose Camps, Sethan">
+      <h3>Footloose Camps, Sethan</h3>
+      <p>Snow camping with panoramic views and cozy tents.</p>
+    </div>
+
+    <div class="camp-card">
+      <img src="https://image2url.com/images/1762368237550-52ebee59-95c7-402e-9454-20038c16cc1e.webp" alt="Last Stop Riverside Camps">
+      <h3>Last Stop Riverside Camps</h3>
+      <p>Wooden huts near Hidimba Temple and peaceful riverside vibes.</p>
+    </div>
+
+    <div class="camp-card">
+      <img src="https://image2url.com/images/1762368267990-4c4f5200-54a0-41d9-bfc9-04cb938af6dd.webp" alt="Solang Valley Camp">
+      <h3>Solang Valley Camp</h3>
+      <p>Adventure camping with trekking, ziplining, and bonfires.</p>
+    </div>
+
+    <div class="camp-card">
+      <img src="https://image2url.com/images/1762368303479-9b1dde13-fb99-4a05-bb8e-db435e1dcd22.webp" alt="LivingStone Snow Region Campsite">
+      <h3>LivingStone Snow Region Campsite</h3>
+      <p>Glamping with dome tents and luxury amenities near Solang.</p>
+    </div>
+  </div>
+</section>
+<!-- Zipline Section -->
+<section class="zipline-section" id="zipline-section">
+  <div class="zipline-header">
+    <h2>🌲 Ziplining in Manali</h2>
+    <p>Fly through pine forests and valleys with thrilling zipline adventures for all ages.</p>
+  </div>
+
+  <div class="zipline-gallery">
+    <div class="zip-card">
+      <img src="https://image2url.com/images/1762368515785-79b2c495-38f0-4a24-bee0-8d9ff2d4e5dc.webp" alt="Solang Valley Zipline">
+      <h3>Solang Valley Zipline</h3>
+      <p>High-altitude zipline with panoramic views of snow-capped peaks and lush valleys.</p>
+    </div>
+
+    <div class="zip-card">
+      <img src="https://image2url.com/images/1762368559500-83d93b8a-2b93-4e31-ae61-5332fecc121a.webp" alt="Kullu Adventure Zipline">
+      <h3>Kullu Adventure Zipline</h3>
+      <p>Long-distance zipline over riverbeds and pine forests — perfect for thrill-seekers.</p>
+    </div>
+
+    <div class="zip-card">
+      <img src="https://image2url.com/images/1762368597863-131e4142-f077-4fcd-9538-2094c696ac88.webp" alt="Manali Clubhouse Zipline">
+      <h3>Manali Clubhouse Zipline</h3>
+      <p>Short and safe zipline ideal for kids and beginners near the town center.</p>
+    </div>
+  </div>
+</section>
+<!-- Footer Section -->
+<footer class="site-footer">
+  <div class="footer-content">
+    <div class="footer-brand">
+      <h3>Dare to Discover</h3>
+      <p>Adventure Beyond Limits in Manali</p>
+    </div>
+
+    <div class="footer-links">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#rafting-section">River Rafting</a></li>
+        <li><a href="#paragliding-section">Paragliding</a></li>
+        <li><a href="#camping-section">Camping</a></li>
+        <li><a href="#zipline-section">Zipline</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-contact">
+      <h4>Contact Us</h4>
+      <p>Email: info@daretodiscover.in</p>
+      <p>Phone: +91 98765 43210</p>
+      <p>Location: Manali, Himachal Pradesh</p>
+    </div>
+
+    <div class="footer-social">
+      <h4>Follow Us</h4>
+      <a href="#"><img src="facebook-icon.png" alt="Facebook"></a>
+      <a href="#"><img src="instagram-icon.png" alt="Instagram"></a>
+      <a href="#"><img src="youtube-icon.png" alt="YouTube"></a>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>&copy; 2025 Dare to Discover. All rights reserved.</p>
+  </div>
+</footer>
+
+  <script>
+    // Shrink header on scroll
+    window.addEventListener('scroll', function() {
+      const header = document.getElementById('mainHeader');
+      if (window.scrollY > 50) {
+        header.classList.add('shrink');
+      } else {
+        header.classList.remove('shrink');
+      }
+    });
+
+    // Hamburger menu toggle
+    const hamburgerMenu = document.querySelector('.hamburger-menu');
+    const navLinks = document.querySelector('.nav-links');
+
+    hamburgerMenu.addEventListener('click', function() {
+      navLinks.classList.toggle('active');
+      hamburgerMenu.classList.toggle('active');
+    });
+
+    // Smooth scroll for navigation links
+    document.querySelectorAll('.nav-links a, .footer-links a').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+
+        document.querySelector(this.getAttribute('href')).scrollIntoView({
+          behavior: 'smooth'
+        });
+        navLinks.classList.remove('active');
+        hamburgerMenu.classList.remove('active');
+      });
+    });
+  </script>
+
+</body>
+</html>
